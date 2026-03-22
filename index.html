@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon - the small icon in the browser tab -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Product list with cart</title>
+
+    <!-- Google Font: Red Hat Text (the font this design uses) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&display=swap"
+    />
+
+    <!-- Tailwind CSS via CDN (for learning - in production you'd install it properly) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind custom config to match the design's color palette and font -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Red Hat Text"', 'sans-serif'],
+            },
+            colors: {
+              red: 'hsl(14, 86%, 42%)',
+              green: 'hsl(159, 69%, 38%)',
+              rose: {
+                50: 'hsl(20, 50%, 98%)',
+                100: 'hsl(13, 31%, 94%)',
+                300: 'hsl(14, 25%, 72%)',
+                400: 'hsl(7, 20%, 60%)',
+                500: 'hsl(12, 20%, 44%)',
+                900: 'hsl(14, 65%, 9%)',
+              },
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+
+  <body class="bg-rose-50 font-sans text-base min-h-screen p-6 lg:p-10">
+
+    <!-- Main Layout: side-by-side on desktop, stacked on mobile -->
+    <main class="mx-auto max-w-[1440px] lg:flex lg:gap-8">
+
+      <!-- LEFT SIDE: Products -->
+      <section class="lg:flex-1">
+        <h1 class="text-4xl font-bold text-rose-900 mb-8">Desserts</h1>
+
+        <!-- Product grid: 1 column on mobile, 3 columns on medium screens+ -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 ">
+
+          <!-- === PRODUCT CARD 1: Waffle === -->
+          <div>
+            <!-- Image wrapper: relative so we can position the button on top -->
+            <div class="relative">
+              <!-- Responsive image: different file for different screen sizes -->
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-waffle-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-waffle-tablet.jpg" />
+                <img
+                  src="./assets/images/image-waffle-mobile.jpg"
+                  alt="Waffle with Berries"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+
+              <!-- Add to Cart button: sits centered at the bottom edge of the image -->
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:pl-4 md:pr-10 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap 
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+
+            <!-- Product info: sits below the image with space for the overlapping button -->
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Waffle</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Waffle with Berries</h2>
+              <p class="text-red font-semibold">$6.50</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 2: Crème Brûlée === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-creme-brulee-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-creme-brulee-tablet.jpg" />
+                <img
+                  src="./assets/images/image-creme-brulee-mobile.jpg"
+                  alt="Vanilla Bean Crème Brûlée"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Crème Brûlée</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Vanilla Bean Crème Brûlée</h2>
+              <p class="text-red font-semibold">$7.00</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 3: Macaron === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-macaron-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-macaron-tablet.jpg" />
+                <img
+                  src="./assets/images/image-macaron-mobile.jpg"
+                  alt="Macaron Mix of Five"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Macaron</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Macaron Mix of Five</h2>
+              <p class="text-red font-semibold">$8.00</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 4: Tiramisu === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-tiramisu-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-tiramisu-tablet.jpg" />
+                <img
+                  src="./assets/images/image-tiramisu-mobile.jpg"
+                  alt="Classic Tiramisu"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Tiramisu</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Classic Tiramisu</h2>
+              <p class="text-red font-semibold">$5.50</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 5: Baklava === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-baklava-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-baklava-tablet.jpg" />
+                <img
+                  src="./assets/images/image-baklava-mobile.jpg"
+                  alt="Pistachio Baklava"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Baklava</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Pistachio Baklava</h2>
+              <p class="text-red font-semibold">$4.00</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 6: Meringue === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-meringue-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-meringue-tablet.jpg" />
+                <img
+                  src="./assets/images/image-meringue-mobile.jpg"
+                  alt="Lemon Meringue Pie"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Pie</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Lemon Meringue Pie</h2>
+              <p class="text-red font-semibold">$5.00</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 7: Cake === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-cake-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-cake-tablet.jpg" />
+                <img
+                  src="./assets/images/image-cake-mobile.jpg"
+                  alt="Red Velvet Cake"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Cake</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Red Velvet Cake</h2>
+              <p class="text-red font-semibold">$4.50</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 8: Brownie === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-brownie-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-brownie-tablet.jpg" />
+                <img
+                  src="./assets/images/image-brownie-mobile.jpg"
+                  alt="Salted Caramel Brownie"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Brownie</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Salted Caramel Brownie</h2>
+              <p class="text-red font-semibold">$4.50</p>
+            </div>
+          </div>
+
+          <!-- === PRODUCT CARD 9: Panna Cotta === -->
+          <div>
+            <div class="relative">
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/images/image-panna-cotta-desktop.jpg" />
+                <source media="(min-width: 768px)" srcset="./assets/images/image-panna-cotta-tablet.jpg" />
+                <img
+                  src="./assets/images/image-panna-cotta-mobile.jpg"
+                  alt="Vanilla Panna Cotta"
+                  class="w-full rounded-lg"
+                />
+              </picture>
+              <button
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2
+                       flex items-center gap-2 bg-white border border-rose-400 rounded-full
+                       px-4 py-2 md:px-6 md:py-3 text-xs md:text-sm font-semibold text-rose-900
+                       whitespace-nowrap
+                       hover:border-red hover:text-red transition-colors cursor-pointer"
+              >
+                <img src="./assets/images/icon-add-to-cart.svg" alt="" class="w-5 h-5" />
+                Add to Cart
+              </button>
+            </div>
+            <div class="mt-9">
+              <p class="text-sm text-rose-400">Panna Cotta</p>
+              <h2 class="text-[0.95rem] font-semibold text-rose-900">Vanilla Panna Cotta</h2>
+              <p class="text-red font-semibold">$6.50</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: Cart -->
+      <aside class="mt-8 lg:mt-0 lg:w-[384px] lg:flex-shrink-0">
+        <div class="bg-white rounded-xl p-6">
+
+          <!-- Cart heading with item count -->
+          <h2 class="text-xl font-bold text-red mb-6">
+            Your Cart (<span id="cart-count">0</span>)
+          </h2>
+
+          <!-- EMPTY STATE: shown when cart has no items -->
+          <div id="cart-empty" class="flex flex-col items-center py-4">
+            <img
+              src="./assets/images/illustration-empty-cart.svg"
+              alt="Empty cart"
+              class="w-32 mb-4"
+            />
+            <p class="text-sm text-rose-500 font-semibold">
+              Your added items will appear here
+            </p>
+          </div>
+
+          <!-- FILLED STATE: hidden for now, shown when items are added -->
+          <div id="cart-items" class="flex flex-col items-center py-4">
+
+            <!-- List of cart items (JavaScript will populate this) -->
+            <ul id="cart-list" class="divide-y divide-rose-100">
+            </ul>
+
+            <!-- Order total row -->
+            <div class="flex items-center justify-between py-4">
+              <span class="text-sm text-rose-500">Order Total</span>
+              <span id="cart-total" class="text-2xl font-bold text-rose-900">$0.00</span>
+            </div>
+
+            <!-- Carbon neutral delivery notice -->
+            <div class="flex items-center gap-2 bg-rose-50 rounded-lg p-4 mb-6">
+              <img
+                src="./assets/images/icon-carbon-neutral.svg"
+                alt=""
+                class="w-5 h-5"
+              />
+              <p class="text-sm text-rose-500">
+                This is a <span class="font-semibold text-rose-900">carbon-neutral</span> delivery
+              </p>
+            </div>
+
+            <!-- Confirm order button -->
+            <button
+              id="confirm-order-btn"
+              class="w-full bg-red text-white font-semibold py-4 rounded-full
+                     hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              Confirm Order
+            </button>
+          </div>
+
+        </div>
+      </aside>
+
+    </main>
+
+  </body>
+</html>
